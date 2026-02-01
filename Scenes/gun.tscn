@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dqyuqdydvu4lg"]
+
+[ext_resource type="Texture2D" uid="uid://chnpyf55yplyt" path="res://Assets/icon.svg" id="1_oqrbh"]
+[ext_resource type="Script" uid="uid://b2p7qfv84qxmv" path="res://Scripts/gun.gd" id="1_t6ynv"]
+
+[node name="Gun" type="Node2D" unique_id=307260874]
+script = ExtResource("1_t6ynv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=41167722]
+position = Vector2(-1.9073486e-06, -0.9999962)
+scale = Vector2(0.6796875, 0.6796875)
+texture = ExtResource("1_oqrbh")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1058127188]
+position = Vector2(126, 0)
+
+[node name="shootSpeedTimer" type="Timer" parent="." unique_id=843485439]
+wait_time = 3.0
+
+[connection signal="timeout" from="shootSpeedTimer" to="." method="_on_shoot_speed_timer_timeout"]
+[connection signal="timeout" from="shootSpeedTimer" to="shootSpeedTimer" method="_on_timeout"]

@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dvg7a6i2ejk8a"]
+
+[ext_resource type="Script" uid="uid://sfvg8rpp3b6j" path="res://Scripts/player.gd" id="1_kpjcp"]
+[ext_resource type="Texture2D" uid="uid://dfx0163x6hph3" path="res://Assets/hexogon.png" id="2_kpjcp"]
+[ext_resource type="PackedScene" uid="uid://dqyuqdydvu4lg" path="res://Scenes/gun.tscn" id="3_gntrk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kpjcp"]
+size = Vector2(21, 22)
+
+[node name="Player" type="CharacterBody2D" unique_id=1888950340]
+script = ExtResource("1_kpjcp")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1469069893]
+zoom = Vector2(3, 3)
+
+[node name="Skeleton" type="Node2D" parent="." unique_id=215514184]
+
+[node name="Hat" type="Sprite2D" parent="Skeleton" unique_id=1953817179]
+position = Vector2(0, -12.000001)
+scale = Vector2(0.01852539, 0.017859008)
+texture = ExtResource("2_kpjcp")
+
+[node name="Face_Accessory" type="Sprite2D" parent="Skeleton" unique_id=1900274249]
+
+[node name="Face_Accessory2" type="Sprite2D" parent="Skeleton" unique_id=346308159]
+
+[node name="Name" type="Label" parent="Skeleton" unique_id=280700352]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=676237368]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_kpjcp")
+
+[node name="Gun" parent="." unique_id=307260874 instance=ExtResource("3_gntrk")]
+position = Vector2(0, -29)
+scale = Vector2(0.25, 0.25)
